@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FruitVision AI</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <div class="logo">🍎</div>
+      <div>
+        <h1>FruitVision AI</h1>
+        <p class="subtitle">AI-powered fruit detection & freshness analysis (English + Kannada)</p>
+      </div>
+    </div>
+    <div class="right">
+      <div id="whoami" class="whoami hidden"></div>
+      <button id="logoutBtn" class="btn btn--danger hidden">Logout</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="auth" class="card">
+      <h2>Login / Register</h2>
+      <p class="muted">Login or Register Your Account to Access Fruit Detection Tool.</p>
+
+      <div class="grid2">
+        <div>
+          <h3>Login</h3>
+          <form id="loginForm" class="stack">
+            <input id="loginUser" type="text" placeholder="Username" autocomplete="username" required />
+            <input id="loginPass" type="password" placeholder="Password" autocomplete="current-password" required />
+            <button class="btn" type="submit">Login</button>
+          </form>
+        </div>
+        <div>
+          <h3>Register</h3>
+          <form id="registerForm" class="stack">
+            <input id="regUser" type="text" placeholder="Username (min 3 chars)" autocomplete="username" required />
+            <input id="regPass" type="password" placeholder="Password (min 6 chars)" autocomplete="new-password" required />
+            <button class="btn btn--secondary" type="submit">Create account</button>
+          </form>
+        </div>
+      </div>
+      <div id="authMsg" class="msg hidden"></div>
+    </section>
+
+    <section id="app" class="hidden">
+      <div class="tabs">
+        <button id="tabDetect" class="tab tab--active">Detect</button>
+        <button id="tabHistory" class="tab">History</button>
+      </div>
+
+      <section id="detectView" class="grid2 gap">
+        <div class="card">
+          <h2>Upload a fruit image</h2>
+          <div class="stack">
+            <input id="imageInput" type="file" accept="image/*" />
+            <div id="previewWrap" class="preview hidden">
+              <img id="preview" alt="preview" />
+            </div>
+            <button id="analyzeBtn" class="btn" disabled>Analyze</button>
+            <div id="detectMsg" class="msg hidden"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Results</h2>
+          <div id="results" class="results muted">No image analyzed yet.</div>
+        </div>
+      </section>
+
+      <section id="historyView" class="card hidden">
+        <div class="historyHeader">
+          <h2>Detection history</h2>
+          <button id="refreshHistory" class="btn btn--secondary">Refresh</button>
+        </div>
+        <div id="history" class="history muted">No history loaded.</div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="footer">Made By Sathwika</footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
